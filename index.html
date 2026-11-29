@@ -15,6 +15,7 @@
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
   :root{
     --bg:#0a0508;
     --rose:#ff5c7a;
@@ -52,7 +53,7 @@
     content:"";position:absolute;inset:0;opacity:.04;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.38}
   .h{
     position:absolute;bottom:-8vh;color:var(--rose);
     opacity:0;animation:rise linear infinite;
@@ -111,6 +112,10 @@
   .gate-btn:hover{transform:translateY(-2px);box-shadow:0 20px 48px -12px rgba(255,60,100,.95)}
   .gate-btn:active{transform:scale(.97)}
   .gate-note{margin:18px 0 0;font-size:.86rem;color:var(--muted)}
+  .gate-text{
+    max-width:26em;margin:0 0 26px;font-family:'Amiri',serif;
+    font-size:clamp(1rem,4.1vw,1.14rem);line-height:2.05;color:#f3dde3;
+  }
 
   /* ---------- hero ---------- */
   .hero{
@@ -146,7 +151,8 @@
   .divider{display:flex;align-items:center;gap:12px;color:var(--rose);font-size:.8rem;margin:6px 0 18px}
   .divider span{display:block;width:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,140,165,.65))}
   .divider span:last-child{background:linear-gradient(270deg,transparent,rgba(255,140,165,.65))}
-  .hero-line{margin:0;font-size:clamp(.95rem,3.6vw,1.1rem);color:#e7cfd6;line-height:1.9;max-width:22em}
+  .hero-line{margin:0;font-size:clamp(.95rem,3.6vw,1.1rem);color:#e7cfd6;line-height:1.95;max-width:24em}
+  .hero-note{margin:20px 0 0;font-size:.86rem;color:var(--muted);letter-spacing:.02em}
   .scroll-hint{
     position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
     font-size:.72rem;color:var(--muted);opacity:.7;display:flex;flex-direction:column;align-items:center;gap:8px;
@@ -237,12 +243,16 @@
   }
 
   /* ---------- reply ---------- */
-  .reply-intro{
-    font-size:clamp(.96rem,3.9vw,1.06rem) !important;line-height:2.05 !important;
-    color:#f0dde3 !important;margin-bottom:26px !important;
+  .reply-intro{max-width:36em;margin:0 auto 26px}
+  .reply-intro p{
+    font-family:'Amiri',serif;font-size:clamp(1rem,4.1vw,1.12rem);
+    line-height:2.1;margin:0 0 .9em;color:#f0dde3;
+  }
+  .reply-label{
+    margin:0 0 10px;font-size:.86rem;color:var(--rose2);letter-spacing:.02em;
   }
   .reply-card{
-    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    background:linear-gradient(180deg,rgba(32,13,22,.94),rgba(16,7,12,.96));
     border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4.6vw,28px);
   }
   textarea{
@@ -276,7 +286,8 @@
   /* ---------- secret ---------- */
   .secret-card{
     border:1px dashed rgba(255,140,165,.38);border-radius:24px;
-    background:rgba(255,60,100,.05);padding:clamp(26px,6vw,40px);text-align:center;
+    background:linear-gradient(180deg,rgba(38,14,24,.94),rgba(18,8,13,.96));
+    padding:clamp(26px,6vw,40px);text-align:center;
     position:relative;overflow:hidden;
   }
   .secret-line{
@@ -329,7 +340,7 @@
     position:relative;max-width:760px;margin:0 auto;text-align:center;
     padding:clamp(30px,7vw,52px) clamp(20px,5vw,44px);
     border-radius:28px;
-    background:radial-gradient(120% 100% at 50% 0%,rgba(255,92,122,.17),rgba(255,255,255,.02) 62%);
+    background:radial-gradient(120% 100% at 50% 0%,rgba(255,92,122,.17),rgba(255,255,255,.02) 62%), #14090f;
     border:1px solid rgba(255,140,165,.28);
     box-shadow:0 34px 90px -40px rgba(255,60,100,.7), inset 0 1px 0 rgba(255,255,255,.06);
   }
@@ -374,20 +385,21 @@
   <div class="gate-inner">
     <div class="halo"></div>
     <div class="heart-big">♥</div>
-    <p class="gate-kicker">هدية صغيرة</p>
-    <h1 class="gate-title">لكي وحدك</h1>
-    <button class="gate-btn" id="openBtn" type="button">افتحيها ❣️</button>
-    <p class="gate-note">في حاجة مستنياكي جوه</p>
+    <h1 class="gate-title">إلى سارة</h1>
+    <p class="gate-text">من قلبي لقلبك، ومن غير أي مناسبة.. حبيت أعملك حاجة مختلفة، أحط فيها شوية من الكلام اللي جوايا، وأسيبلك مساحة ترجعي فيها لبداية حكايتنا.</p>
+    <button class="gate-btn" id="openBtn" type="button">افتحي هديتك ❣️</button>
+    <p class="gate-note">الحكاية لسه في أولها.. ❣️</p>
   </div>
 </div>
 
 <main>
   <!-- الاسم -->
   <section class="hero">
-    <p class="eyebrow">إلى</p>
-    <h1 class="name" id="herName">حبيبتي</h1>
+    <p class="eyebrow">هدية صغيرة</p>
+    <h1 class="name">لكِ وحدك</h1>
     <div class="divider"><span></span>♥<span></span></div>
-    <p class="hero-line">من قلبي لقلبك، من غير أي مناسبة.<br>عملتلك المكان ده عشان يفضل ليكي.</p>
+    <p class="hero-line">مش هدية كبيرة، لكنها حاجة عملتها بكل حب، وحطيت فيها كلام كتير كان نفسي يوصلك.. يمكن الكلمات متقدرش تحكي كل حاجة، لكنها أقرب طريقة أعرف أعبّر بيها عن اللي جوايا.</p>
+    <p class="hero-note">لسه فيه كلام مستنيكي جوه...</p>
     <div class="scroll-hint"><span>انزلي شوية</span><i></i></div>
   </section>
 
@@ -542,12 +554,18 @@
   <!-- الرد -->
   <section class="reveal">
     <div class="wrap">
-      <h2 class="sec-title">ودلوقتي.. نفسي أسمع منك ❣️</h2>
-      <p class="sec-sub reply-intro">بعد ما حكيتلك كل اللي جوايا، وكل اللي مقدرتش أقوله في كلامنا، جه الوقت أسمع منك إنتِ كمان.<br>نفسي أعرف إيه اللي جواكي، وإيه اللي حابة تقوليه، وإيه إحساسك بعد ما قريتي كل ده.<br>مش مستني كلام معين، ولا رد بالشكل اللي أنا متخيله.. اكتبي براحتك، ومن قلبك.</p>
+      <h2 class="sec-title">والآن.. دورك يا سارة ❣️</h2>
+      <div class="reply-intro">
+        <p>حكيتلك اللي جوايا، ورجعت بيكي لأول حكايتنا، وقلتلك كلام يمكن مكنتش عرفت أقوله قبل كده.</p>
+        <p>ودلوقتي نفسي أسمع منك إنتِ كمان.. مش مستني رد معين، ولا كلام على قد كلامي.</p>
+        <p>اكتبي اللي حاسة بيه، واللي نفسك تقوليه.</p>
+        <p>المكان ده ليكي وحدك، فخدي راحتك واكتبي من قلبك.</p>
+      </div>
       <div class="reply-card">
         <div id="replyForm">
-          <textarea id="replyText" placeholder="اكتبي هنا اللي في قلبك..."></textarea>
-          <button class="btn" id="sendBtn" type="button">ابعتيلي ❣️</button>
+          <p class="reply-label">كلامك يهمني..</p>
+          <textarea id="replyText" placeholder="اكتبي هنا كل اللي نفسك تقوليه..."></textarea>
+          <button class="btn" id="sendBtn" type="button">ابعتيلي كلامك ❣️</button>
         </div>
         <div class="thanks" id="thanks">
           <div class="big">❣️</div>
@@ -626,7 +644,8 @@ const CONFIG = {
 const $ = (s) => document.querySelector(s);
 
 /* --- الاسم --- */
-$("#herName").textContent = CONFIG.herName;
+const herNameEl = $("#herName");
+if (herNameEl) herNameEl.textContent = CONFIG.herName;
 document.title = "ل" + CONFIG.herName + " ❣️";
 
 if (CONFIG.heroImage){

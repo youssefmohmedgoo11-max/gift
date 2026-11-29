@@ -334,6 +334,34 @@
     font-size:clamp(1.12rem,4.8vw,1.38rem) !important;color:var(--rose2);
   }
 
+  /* ---------- chapter journey ---------- */
+  .letter .chapter{display:none}
+  .letter .chapter.is-on{
+    display:block;margin-top:0;padding-top:0;border-top:0;
+    animation:chIn .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes chIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .ch-nav{
+    margin-top:clamp(24px,6vw,36px);padding-top:clamp(20px,5vw,28px);
+    border-top:1px solid rgba(255,140,165,.16);
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  .ch-nav.done{display:none}
+  .ch-prog{
+    margin:0;font-family:'Tajawal',sans-serif;font-size:.84rem;
+    letter-spacing:.08em;color:var(--muted);
+  }
+  .ch-next{
+    font-family:'Tajawal',sans-serif;font-weight:700;font-size:1rem;
+    color:#fff;border:0;cursor:pointer;border-radius:999px;
+    padding:14px 34px;
+    background:linear-gradient(135deg,var(--rose2),var(--rose));
+    box-shadow:0 16px 38px -14px rgba(255,60,100,.9);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .ch-next:hover{transform:translateY(-2px);box-shadow:0 20px 48px -12px rgba(255,60,100,.95)}
+  .ch-next:active{transform:scale(.97)}
+
   /* ---------- closing quote ---------- */
   .closing{padding-top:6px}
   .quote-card{
@@ -547,6 +575,10 @@
           <p>من أول حكايتنا لحد النهارده، ولسه في قلبي ليكي كلام كتير...</p>
           <p class="letter-end">لكِ وحدك يا سارة ❣️</p>
         </section>
+        <div class="ch-nav" id="chNav">
+          <p class="ch-prog" id="chProg">١ / ٦</p>
+          <button class="ch-next" id="chNext" type="button">كملي ❣️</button>
+        </div>
       </article>
     </div>
   </section>
@@ -817,6 +849,36 @@ if (CONFIG.heroImage){
 })();
 
 /* --- ظهور تدريجي --- */
+(function journey(){
+  const chapters = Array.prototype.slice.call(document.querySelectorAll(".letter .chapter"));
+  if (!chapters.length) return;
+  const nav = $("#chNav");
+  const nextBtn = $("#chNext");
+  const prog = $("#chProg");
+  const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  const toAr = (n) => String(n).split("").map((d) => AR[+d]).join("");
+  let idx = 0;
+
+  const show = (n) => {
+    idx = n;
+    chapters.forEach((c, k) => c.classList.toggle("is-on", k === n));
+    if (prog) prog.textContent = toAr(n + 1) + " / " + toAr(chapters.length);
+    if (nav) nav.classList.toggle("done", n >= chapters.length - 1);
+  };
+
+  show(0);
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      if (idx >= chapters.length - 1) return;
+      show(idx + 1);
+      const el = chapters[idx];
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({ top: top, behavior: "smooth" });
+    });
+  }
+})();
+
 (function reveal(){
   const items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   const check = () => {

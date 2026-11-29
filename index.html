@@ -168,7 +168,7 @@
   .sec-sub{margin:0 0 28px;color:var(--muted);font-size:.95rem;line-height:1.8}
 
   /* ---------- counter ---------- */
-  .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .clock{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .unit{
     background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
     border:1px solid var(--line);border-radius:18px;
@@ -351,6 +351,7 @@
 
   @media (min-width:640px){
     .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+    .clock{grid-template-columns:repeat(6,1fr)}
     section{padding:82px 0}
   }
   @media (prefers-reduced-motion:reduce){
@@ -396,6 +397,8 @@
         <div class="unit"><b id="u-months">0</b><span id="l-months">شهور</span></div>
         <div class="unit"><b id="u-days">0</b><span id="l-days">أيام</span></div>
         <div class="unit"><b id="u-hours">0</b><span id="l-hours">ساعات</span></div>
+        <div class="unit"><b id="u-mins">0</b><span id="l-mins">دقايق</span></div>
+        <div class="unit"><b id="u-secs">0</b><span id="l-secs">ثواني</span></div>
       </div>
       <p class="since" id="since"></p>
     </div>
@@ -663,17 +666,23 @@ if (CONFIG.heroImage){
 /* --- المدة --- */
 (function span(){
   const start = new Date(2023, 0, 1); // ١ يناير ٢٠٢٣ — تقريبي
-  const el = {y: $("#u-years"), mo: $("#u-months"), d: $("#u-days"), h: $("#u-hours")};
-  const lb = {y: $("#l-years"), mo: $("#l-months"), d: $("#l-days"), h: $("#l-hours")};
+  const el = {y: $("#u-years"), mo: $("#u-months"), d: $("#u-days"), h: $("#u-hours"), mi: $("#u-mins"), s: $("#u-secs")};
+  const lb = {y: $("#l-years"), mo: $("#l-months"), d: $("#l-days"), h: $("#l-hours"), mi: $("#l-mins"), s: $("#l-secs")};
   if (!el.y) return;
   const words = {
     y:  ["سنة", "سنتين", "سنين", "سنة"],
     mo: ["شهر", "شهرين", "شهور", "شهر"],
     d:  ["يوم", "يومين", "أيام", "يوم"],
-    h:  ["ساعة", "ساعتين", "ساعات", "ساعة"]
+    h:  ["ساعة", "ساعتين", "ساعات", "ساعة"],
+    mi: ["دقيقة", "دقيقتين", "دقايق", "دقيقة"],
+    s:  ["ثانية", "ثانيتين", "ثواني", "ثانية"]
   };
   const pick = (n, w) => n === 1 ? w[0] : n === 2 ? w[1] : (n >= 3 && n <= 10) ? w[2] : w[3];
   const num = (n) => n.toLocaleString("ar-EG");
+  function set(k, v){
+    el[k].textContent = num(v);
+    lb[k].textContent = pick(v, words[k]);
+  }
   function tick(){
     const now = new Date();
     let years = now.getFullYear() - start.getFullYear();
@@ -682,13 +691,13 @@ if (CONFIG.heroImage){
     let months = (now.getFullYear() - a1.getFullYear()) * 12 + (now.getMonth() - a1.getMonth());
     let a2 = new Date(a1.getFullYear(), a1.getMonth() + months, 1);
     if (a2 > now){ months -= 1; a2 = new Date(a1.getFullYear(), a1.getMonth() + months, 1); }
-    const ms = now - a2;
-    const days = Math.floor(ms / 86400000);
-    const hours = Math.floor((ms - days * 86400000) / 3600000);
-    el.y.textContent = num(years);  lb.y.textContent  = pick(years, words.y);
-    el.mo.textContent = num(months); lb.mo.textContent = pick(months, words.mo);
-    el.d.textContent = num(days);   lb.d.textContent  = pick(days, words.d);
-    el.h.textContent = num(hours);  lb.h.textContent  = pick(hours, words.h);
+    let ms = now - a2;
+    const days = Math.floor(ms / 86400000); ms -= days * 86400000;
+    const hours = Math.floor(ms / 3600000); ms -= hours * 3600000;
+    const mins = Math.floor(ms / 60000); ms -= mins * 60000;
+    const secs = Math.floor(ms / 1000);
+    set("y", years); set("mo", months); set("d", days);
+    set("h", hours); set("mi", mins); set("s", secs);
   }
   tick();
   setInterval(tick, 1000);

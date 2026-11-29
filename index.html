@@ -347,6 +347,9 @@
     display:flex;flex-direction:column;align-items:center;gap:14px;
   }
   .ch-nav.done{display:none}
+  .after-journey{display:none}
+  body.journey-done .after-journey{display:block}
+
   .ch-prog{
     margin:0;font-family:'Tajawal',sans-serif;font-size:.84rem;
     letter-spacing:.08em;color:var(--muted);
@@ -584,7 +587,7 @@
   </section>
 
   <!-- الرد -->
-  <section class="reveal">
+  <section class="reveal after-journey">
     <div class="wrap">
       <h2 class="sec-title">والآن.. دورك يا سارة ❣️</h2>
       <div class="reply-intro">
@@ -608,7 +611,7 @@
   </section>
 
   <!-- السر -->
-  <section class="reveal">
+  <section class="reveal after-journey">
     <div class="wrap">
       <div class="secret-card" id="secretCard">
         <p class="secret-line">لسه في حاجة مستنياكي ❣️</p>
@@ -619,7 +622,7 @@
   </section>
 
   <!-- الاقتباس الأخير -->
-  <section class="closing reveal">
+  <section class="closing reveal after-journey">
     <div class="wrap">
       <div class="quote-card">
         <span class="q-mark">❝</span>
@@ -863,7 +866,13 @@ if (CONFIG.heroImage){
     idx = n;
     chapters.forEach((c, k) => c.classList.toggle("is-on", k === n));
     if (prog) prog.textContent = toAr(n + 1) + " / " + toAr(chapters.length);
-    if (nav) nav.classList.toggle("done", n >= chapters.length - 1);
+    const last = n >= chapters.length - 1;
+    if (nav) nav.classList.toggle("done", last);
+    document.body.classList.toggle("journey-done", last);
+    if (last) {
+      document.querySelectorAll(".after-journey").forEach((el) => el.classList.add("in"));
+      window.dispatchEvent(new Event("scroll"));
+    }
   };
 
   show(0);

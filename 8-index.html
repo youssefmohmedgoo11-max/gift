@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12070b">
+<title>لسارة ♥</title>
+<meta property="og:title" content="لسارة ♥">
+<meta property="og:description" content="في حاجة مستنياكي جوه...">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  :root{
+    --bg:#0a0508;
+    --rose:#ff5c7a;
+    --rose2:#ff93a8;
+    --wine:#7a1230;
+    --cream:#f9eef1;
+    --muted:#c6a5b0;
+    --line:rgba(255,140,165,.18);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.locked{overflow:hidden;height:100%}
+  img{max-width:100%;display:block}
+  button{font-family:inherit}
+
+  /* ---------- background ---------- */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg::before{
+    content:"";position:absolute;inset:-20%;
+    background:
+      radial-gradient(58% 42% at 82% 2%, rgba(255,60,100,.22), transparent 62%),
+      radial-gradient(50% 38% at 8% 28%, rgba(122,18,48,.45), transparent 66%),
+      radial-gradient(70% 48% at 50% 102%, rgba(255,80,120,.14), transparent 62%),
+      linear-gradient(180deg,#0b0509 0%,#120810 55%,#0a0508 100%);
+  }
+  .bg::after{
+    content:"";position:absolute;inset:0;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hearts{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .h{
+    position:absolute;bottom:-8vh;color:var(--rose);
+    opacity:0;animation:rise linear infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes rise{
+    0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+    12%{opacity:.55}
+    80%{opacity:.28}
+    100%{transform:translate3d(var(--dx,0px),-118vh,0) rotate(var(--rot,20deg));opacity:0}
+  }
+
+  main{position:relative;z-index:2}
+  .wrap{width:100%;max-width:920px;margin:0 auto;padding:0 22px}
+
+  /* ---------- gate ---------- */
+  .gate{
+    position:fixed;inset:0;z-index:50;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(60% 50% at 50% 40%, #1a0a12 0%, #0a0508 70%);
+    transition:opacity .9s ease, visibility .9s;
+    padding:24px;text-align:center;
+  }
+  .gate.open{opacity:0;visibility:hidden}
+  .gate-inner{position:relative;display:flex;flex-direction:column;align-items:center}
+  .halo{
+    position:absolute;top:-30px;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,60,100,.35) 0%, transparent 65%);
+    filter:blur(6px);animation:breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:scale(.9);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+  .heart-big{
+    position:relative;font-size:74px;line-height:1;
+    color:var(--rose);
+    filter:drop-shadow(0 0 28px rgba(255,60,100,.75));
+    animation:beat 1.9s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1)}42%{transform:scale(1.09)}}
+  .gate-kicker{
+    margin:26px 0 6px;letter-spacing:.2em;font-size:.76rem;font-weight:500;
+    color:var(--rose2);opacity:.85;padding-right:.34em;
+  }
+  .gate-title{
+    font-family:'Tajawal',sans-serif;font-weight:700;
+    font-size:clamp(1.85rem,7.6vw,2.55rem);margin:0 0 26px;line-height:1.65;
+    background:linear-gradient(180deg,#fff,#ffc9d4 60%,#ff5c7a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .gate-btn{
+    border:0;cursor:pointer;color:#fff;font-weight:700;font-size:1.02rem;
+    padding:15px 40px;border-radius:999px;
+    background:linear-gradient(135deg,#ff5c7a,#a3163c);
+    box-shadow:0 16px 40px -12px rgba(255,60,100,.85);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .gate-btn:hover{transform:translateY(-2px);box-shadow:0 20px 48px -12px rgba(255,60,100,.95)}
+  .gate-btn:active{transform:scale(.97)}
+  .gate-note{margin:18px 0 0;font-size:.86rem;color:var(--muted)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:90px 22px 70px;position:relative;
+  }
+  .hero.has-photo::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:var(--hero-img) center 30%/cover no-repeat;
+    opacity:.52;filter:saturate(.95) blur(.6px);
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 52%,rgba(0,0,0,.12) 86%,transparent 100%);
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 52%,rgba(0,0,0,.12) 86%,transparent 100%);
+  }
+  .hero.has-photo::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:radial-gradient(60% 48% at 50% 48%, rgba(10,5,8,.75) 0%, rgba(10,5,8,.5) 46%, rgba(10,5,8,.92) 100%);
+  }
+  .hero > *{position:relative;z-index:2}
+  .eyebrow{
+    margin:0;letter-spacing:.26em;font-size:.74rem;color:var(--rose2);
+    opacity:.8;padding-right:.4em;font-weight:500;
+  }
+  .name{
+    font-family:'Tajawal',sans-serif;font-weight:700;
+    font-size:clamp(2.55rem,12.5vw,4.9rem);line-height:1.6;
+    margin:.06em 0 .1em;
+    background:linear-gradient(180deg,#fff 0%,#ffd0d9 42%,#ff5c7a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 30px rgba(255,70,110,.35));
+  }
+  .divider{display:flex;align-items:center;gap:12px;color:var(--rose);font-size:.8rem;margin:6px 0 18px}
+  .divider span{display:block;width:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,140,165,.65))}
+  .divider span:last-child{background:linear-gradient(270deg,transparent,rgba(255,140,165,.65))}
+  .hero-line{margin:0;font-size:clamp(.95rem,3.6vw,1.1rem);color:#e7cfd6;line-height:1.9;max-width:22em}
+  .scroll-hint{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    font-size:.72rem;color:var(--muted);opacity:.7;display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(180deg,rgba(255,140,165,.7),transparent);animation:drop 2.2s ease-in-out infinite}
+  @keyframes drop{0%{transform:scaleY(.2);opacity:.2}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.2);opacity:.2}}
+
+  /* ---------- sections ---------- */
+  section{padding:54px 0}
+  .sec-title{
+    font-family:'Tajawal',sans-serif;font-weight:700;
+    font-size:clamp(1.35rem,5.4vw,1.8rem);margin:0 0 8px;line-height:1.6;
+    color:#fff;
+  }
+  .sec-title::after{
+    content:"";display:block;width:44px;height:2px;margin-top:14px;border-radius:2px;
+    background:linear-gradient(90deg,var(--rose),transparent);
+  }
+  .sec-sub{margin:0 0 28px;color:var(--muted);font-size:.95rem;line-height:1.8}
+
+  /* ---------- counter ---------- */
+  .clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .unit{
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:18px;
+    padding:18px 4px 14px;text-align:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .unit b{
+    display:block;font-size:clamp(1.5rem,6.6vw,2.35rem);font-weight:700;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.1;
+    background:linear-gradient(180deg,#fff,#ffb3c1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .unit span{display:block;margin-top:7px;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+  .since{
+    margin:14px 0 0;font-size:.8rem;color:#b795a0;text-align:center;line-height:1.9;
+  }
+  .until{
+    margin-top:16px;padding:16px 18px;border-radius:16px;
+    border:1px dashed rgba(255,140,165,.3);background:rgba(255,60,100,.05);
+    font-size:.9rem;color:#efd7dd;line-height:1.9;
+  }
+  .until b{color:var(--rose2)}
+
+  /* ---------- gallery ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .tile{
+    position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;
+    background:linear-gradient(160deg,#2a0b16 0%,#5e1029 55%,#9c2b47 100%);
+    border:1px solid rgba(255,255,255,.07);
+    box-shadow:0 18px 40px -22px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+    background-size:cover;background-position:center;
+  }
+  .tile::after{
+    content:"♥";font-size:2.6rem;color:rgba(255,255,255,.16);
+    text-shadow:0 0 24px rgba(255,120,150,.5);
+  }
+  .tile.has-photo::after{display:none}
+  .tile:nth-child(3n+1){transform:rotate(-1.1deg)}
+  .tile:nth-child(3n+2){transform:rotate(.9deg)}
+  .tile:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 26px 50px -22px rgba(255,60,100,.5)}
+  .cap{
+    position:absolute;inset:auto 0 0 0;padding:26px 14px 12px;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.62));
+    font-size:.86rem;color:#fff;text-align:right;
+  }
+
+  /* ---------- letter ---------- */
+  .paper{
+    max-width:780px;margin:0 auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    border:1px solid var(--line);border-radius:26px;
+    padding:clamp(22px,5.4vw,40px);
+    box-shadow:0 34px 80px -34px rgba(255,60,100,.45), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .paper p{
+    font-family:'Amiri',serif;font-size:clamp(1.06rem,4.2vw,1.28rem);
+    line-height:2.15;margin:0 0 1.05em;color:#f8e8ec;
+  }
+  .paper p:first-child::first-letter{color:var(--rose2)}
+  .sign{
+    margin:22px 0 0 !important;color:var(--rose2) !important;
+    font-size:1rem !important;line-height:2 !important;white-space:pre-line;
+    border-top:1px solid rgba(255,140,165,.18);padding-top:16px;
+  }
+
+  /* ---------- reply ---------- */
+  .reply-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4.6vw,28px);
+  }
+  textarea{
+    width:100%;min-height:132px;resize:vertical;
+    background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:16px;
+    color:var(--cream);padding:16px;font-family:inherit;font-size:1rem;line-height:1.9;
+    outline:none;transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  textarea::placeholder{color:#9b7c86}
+  textarea:focus{border-color:rgba(255,92,122,.65);box-shadow:0 0 0 4px rgba(255,92,122,.1)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:16px;border:0;cursor:pointer;color:#fff;font-weight:700;font-size:1rem;
+    padding:14px 30px;border-radius:999px;
+    background:linear-gradient(135deg,#ff5c7a,#a3163c);
+    box-shadow:0 16px 36px -14px rgba(255,60,100,.85);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,140,165,.5);color:var(--rose2);box-shadow:none}
+  .btn.ghost:hover{background:rgba(255,92,122,.09)}
+  .thanks{
+    display:none;text-align:center;padding:26px 10px;
+  }
+  .thanks.show{display:block;animation:fadeUp .7s ease both}
+  .thanks .big{font-size:2.1rem;color:var(--rose);line-height:1}
+  .thanks p{font-family:'Amiri',serif;font-size:1.1rem;color:#f3dde2;margin:14px 0 0;line-height:2}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* ---------- secret ---------- */
+  .secret-card{
+    border:1px dashed rgba(255,140,165,.38);border-radius:24px;
+    background:rgba(255,60,100,.05);padding:clamp(26px,6vw,40px);text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .secret-line{
+    font-family:'Tajawal',sans-serif;font-weight:700;
+    font-size:clamp(1.2rem,5vw,1.55rem);
+    margin:0 0 18px;color:#fff;line-height:1.8;
+  }
+  .secret-msg{
+    display:none;font-family:'Amiri',serif;font-size:clamp(1.05rem,4.2vw,1.22rem);
+    line-height:2.1;color:#f8e6ea;margin:20px 0 0;
+  }
+  .secret-msg.show{display:block;animation:fadeUp .8s ease both}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:.8rem;
+    padding:50px 20px 64px;line-height:2;
+  }
+  footer .hrt{color:var(--rose)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (min-width:640px){
+    .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+    section{padding:82px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="bg"></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<!-- شاشة البداية -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="halo"></div>
+    <div class="heart-big">♥</div>
+    <p class="gate-kicker">هدية صغيرة</p>
+    <h1 class="gate-title">لكي وحدك</h1>
+    <button class="gate-btn" id="openBtn" type="button">افتحيها ♥</button>
+    <p class="gate-note">في حاجة مستنياكي جوه</p>
+  </div>
+</div>
+
+<main>
+  <!-- الاسم -->
+  <section class="hero">
+    <p class="eyebrow">إلى</p>
+    <h1 class="name" id="herName">حبيبتي</h1>
+    <div class="divider"><span></span>♥<span></span></div>
+    <p class="hero-line">من قلبي لقلبك، من غير أي مناسبة.<br>عملتلك المكان ده عشان يفضل ليكي.</p>
+    <div class="scroll-hint"><span>انزلي شوية</span><i></i></div>
+  </section>
+
+  <!-- العداد -->
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="sec-title">بقالنا</h2>
+      <p class="sec-sub">من يوم ما عرفتك والدنيا بقت أحلى.</p>
+      <div class="clock">
+        <div class="unit"><b id="u-days">0</b><span>يوم</span></div>
+        <div class="unit"><b id="u-hours">0</b><span>ساعة</span></div>
+        <div class="unit"><b id="u-mins">0</b><span>دقيقة</span></div>
+        <div class="unit"><b id="u-secs">0</b><span>ثانية</span></div>
+      </div>
+      <p class="since" id="since"></p>
+      <div class="until" id="until" hidden></div>
+    </div>
+  </section>
+
+  <!-- الصور -->
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="sec-title">ذكرياتنا</h2>
+      <p class="sec-sub">كل صورة ليها حكاية، وكل حكاية فيها إنتي.</p>
+      <div class="grid" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- الرسالة -->
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="sec-title">رسالة من قلبي</h2>
+      <p class="sec-sub">كتبتها وأنا بفكر فيكي.</p>
+      <article class="paper">
+        <div id="letterBody"></div>
+        <p class="sign" id="sign"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- الرد -->
+  <section class="reveal">
+    <div class="wrap">
+      <h2 class="sec-title">سيبيلك مكان</h2>
+      <p class="sec-sub">اكتبيلي أي حاجة على بالك، أنا مستني.</p>
+      <div class="reply-card">
+        <div id="replyForm">
+          <textarea id="replyText" placeholder="اكتبي هنا اللي في قلبك..."></textarea>
+          <button class="btn" id="sendBtn" type="button">ابعتيلي ♥</button>
+        </div>
+        <div class="thanks" id="thanks">
+          <div class="big">♥</div>
+          <p id="thanksMsg">كلامك جاهز في الواتساب، دوسي إرسال وأنا هستناه ♥</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- السر -->
+  <section class="reveal">
+    <div class="wrap">
+      <div class="secret-card" id="secretCard">
+        <p class="secret-line">لسه في حاجة مستنياكي ♥</p>
+        <button class="btn ghost" id="revealBtn" type="button">افتحي</button>
+        <p class="secret-msg" id="secretMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    اتعمل بحب <span class="hrt">♥</span> مخصوص ليكي
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   كل حاجة تتظبط من هنا
+   ============================================================ */
+const CONFIG = {
+  // اسمها
+  herName: "سارة",
+
+  // تاريخ أول يوم ليكم (سنة-شهر-يوم)
+  startDate: "2026-10-15",
+
+  // مناسبة جاية (اختياري) — مثال: "2027-02-14"
+  occasionDate: "",
+  occasionLabel: "",
+
+  // توقيع الرسالة
+  signature: "دايماً ليكي،\nيوسف",
+
+  // رقم الواتساب اللي الرد هيوصله (بكود الدولة بدون +)
+  replyPhone: "",   // سيبه فاضي وهيتبعت من الواتساب بتاعها، أو حط رقمك لو عايزها توصلك على طول
+
+  // الصور: حط روابط الصور هنا. سيبها فاضية وهيظهر مكان جاهز للصور
+  // مثال: [{src:"photos/1.jpg", caption:"أول مرة"}, ...]
+  photos: [
+    {src: "p1.jpg", caption: "إنتي وأنا"},
+    {src: "p2.jpg", caption: "مع بعض"},
+    {src: "p3.jpg", caption: "دايماً"},
+    {src: "p4.jpg", caption: "حرفك"},
+    {src: "p5.jpg", caption: "سارة"},
+    {src: "p6.jpg", caption: "لآخر العمر"}
+  ],
+
+  // صورة في أول الصفحة (سيبه فاضي لو مش عايزها)
+  heroImage: "",
+
+  // الرسالة
+  letter: [
+    "{name}، مش عارف أبدأ منين، بس خليني أقولك أبسط حاجة: من يوم ما دخلتي حياتي وأنا شايف الأيام بشكل تاني. الحاجات اللي كنت بعديها وأنا مش واخد بالي، بقيت تفرق معايا لمجرد إنك فيها.",
+    "إنتي الحاجة الحلوة اللي بتحصل كل يوم. مش محتاجة تعملي حاجة عشان تفرحيني، كفاية إنك موجودة، وكفاية إن في حد في الدنيا دي اسمه إنتي وبقى ليا.",
+    "بحب فيكي طيبتك، وبحب إنك بتفهميني من نص كلمة، وبحب ضحكتك لما بتبقى على غير توقع، وبحب حتى سكوتك لما بيبقى معايا.",
+    "عايزة تعرفي إني مش بحبك عشان مناسبة، ولا عشان يوم في السنة. أنا بحبك في الأيام العادية، في الزحمة، في اللي بيعدي واللي جاي.",
+    "وأوعدك أفضل الشخص اللي تركني عليه. أفضل أسمعك، وأفضل أضحكك، وأفضل أكون جنبك في الحلو والوحش، وأختارك كل يوم من جديد."
+  ],
+
+  // الرسالة المخبية
+  hiddenMessage: "إني بحبك... وإن أي يوم جاي معاكي هيكون أحلى من اللي قبله. ولسه في حاجات كتير نفسي أعملها معاكي، واحدة واحدة. ♥"
+};
+
+/* ============================================================
+   بعد كده مفيش حاجة محتاجة تعديل
+   ============================================================ */
+const $ = (s) => document.querySelector(s);
+
+/* --- الاسم --- */
+$("#herName").textContent = CONFIG.herName;
+document.title = "ل" + CONFIG.herName + " ♥";
+
+if (CONFIG.heroImage){
+  const hero = document.querySelector(".hero");
+  hero.classList.add("has-photo");
+  hero.style.setProperty("--hero-img", "url('" + CONFIG.heroImage + "')");
+}
+
+/* --- القلوب الطايرة --- */
+(function hearts(){
+  const box = $("#hearts");
+  const n = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 16;
+  for (let i = 0; i < n; i++){
+    const s = document.createElement("span");
+    s.className = "h";
+    s.textContent = "♥";
+    const size = 8 + Math.random() * 16;
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.fontSize = size + "px";
+    s.style.animationDuration = (14 + Math.random() * 14) + "s";
+    s.style.animationDelay = (-Math.random() * 26) + "s";
+    s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+    s.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+    s.style.opacity = 0;
+    box.appendChild(s);
+  }
+})();
+
+/* --- شاشة البداية --- */
+(function gate(){
+  const g = $("#gate");
+  const open = () => {
+    g.classList.add("open");
+    document.body.classList.remove("locked");
+    setTimeout(() => { g.style.display = "none"; }, 950);
+  };
+  $("#openBtn").addEventListener("click", open);
+  if (location.hash === "#open") open();
+})();
+
+/* --- العداد --- */
+(function counter(){
+  const start = new Date(CONFIG.startDate + "T00:00:00");
+  const el = {
+    d: $("#u-days"), h: $("#u-hours"), m: $("#u-mins"), s: $("#u-secs")
+  };
+  const pad = (v) => String(v).padStart(2, "0");
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, now - start.getTime());
+    const days = Math.floor(diff / 86400000); diff -= days * 86400000;
+    const hours = Math.floor(diff / 3600000); diff -= hours * 3600000;
+    const mins = Math.floor(diff / 60000); diff -= mins * 60000;
+    const secs = Math.floor(diff / 1000);
+    el.d.textContent = days.toLocaleString("en-US");
+    el.h.textContent = pad(hours);
+    el.m.textContent = pad(mins);
+    el.s.textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  try {
+    const label = start.toLocaleDateString("ar-EG", {day:"numeric", month:"long", year:"numeric"});
+    $("#since").textContent = "بقالنا مع بعض من " + label;
+  } catch (e) {}
+
+  if (CONFIG.occasionDate){
+    const occ = new Date(CONFIG.occasionDate + "T00:00:00");
+    const left = Math.ceil((occ.getTime() - Date.now()) / 86400000);
+    const box = $("#until");
+    const label = CONFIG.occasionLabel || "المناسبة";
+    box.hidden = false;
+    box.innerHTML = left >= 0
+      ? "فاضل <b>" + left.toLocaleString("en-US") + "</b> يوم على " + label + " ♥"
+      : "عدّى <b>" + Math.abs(left).toLocaleString("en-US") + "</b> يوم على " + label + "، ولسه الفرحة زي ما هي ♥";
+  }
+})();
+
+/* --- الصور --- */
+(function gallery(){
+  const grid = $("#gallery");
+  const fallback = [
+    {caption: "أول مرة"},
+    {caption: "ضحكتك"},
+    {caption: "يوم عادي"},
+    {caption: "قهوتنا"},
+    {caption: "مشوارنا"},
+    {caption: "أنا وإنتي"}
+  ];
+  const items = (CONFIG.photos && CONFIG.photos.length) ? CONFIG.photos : fallback;
+  items.forEach((p, i) => {
+    const t = document.createElement("div");
+    t.className = "tile";
+    if (p.src){
+      t.classList.add("has-photo");
+      t.style.backgroundImage = "url('" + p.src + "')";
+    }
+    const c = document.createElement("div");
+    c.className = "cap";
+    c.textContent = p.caption || "";
+    t.appendChild(c);
+    grid.appendChild(t);
+  });
+})();
+
+/* --- الرسالة --- */
+(function letter(){
+  const body = $("#letterBody");
+  CONFIG.letter.forEach((p) => {
+    const el = document.createElement("p");
+    el.textContent = p.replace("{name}", CONFIG.herName);
+    body.appendChild(el);
+  });
+  $("#sign").textContent = CONFIG.signature;
+})();
+
+/* --- الرد --- */
+(function reply(){
+  const form = $("#replyForm");
+  const area = $("#replyText");
+  const thanks = $("#thanks");
+
+  function done(){
+    form.style.display = "none";
+    thanks.classList.add("show");
+  }
+
+  $("#sendBtn").addEventListener("click", () => {
+    const text = area.value.trim();
+    if (!text){
+      area.focus();
+      area.style.borderColor = "rgba(255,92,122,.9)";
+      setTimeout(() => { area.style.borderColor = ""; }, 1200);
+      return;
+    }
+    try { localStorage.setItem("gift-reply", text); } catch (e) {}
+    const url = CONFIG.replyPhone
+      ? "https://wa.me/" + CONFIG.replyPhone + "?text=" + encodeURIComponent(text)
+      : "https://wa.me/?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+    done();
+  });
+})();
+
+/* --- السر --- */
+(function secret(){
+  const btn = $("#revealBtn");
+  const msg = $("#secretMsg");
+  btn.addEventListener("click", () => {
+    msg.textContent = CONFIG.hiddenMessage;
+    msg.classList.add("show");
+    btn.style.display = "none";
+    burst();
+  });
+
+  function burst(){
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = $("#secretCard");
+    const r = card.getBoundingClientRect();
+    for (let i = 0; i < 22; i++){
+      const h = document.createElement("span");
+      h.textContent = "♥";
+      h.style.cssText = "position:fixed;z-index:60;pointer-events:none;left:" +
+        (r.left + r.width / 2) + "px;top:" + (r.top + r.height / 2) + "px;font-size:" +
+        (10 + Math.random() * 16) + "px;color:#ff5c7a;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease;opacity:1";
+      document.body.appendChild(h);
+      requestAnimationFrame(() => {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 70 + Math.random() * 150;
+        h.style.transform = "translate(" + Math.cos(ang) * dist + "px," + (Math.sin(ang) * dist - 40) + "px) scale(.4)";
+        h.style.opacity = "0";
+      });
+      setTimeout(() => h.remove(), 1400);
+    }
+  }
+})();
+
+/* --- ظهور تدريجي --- */
+(function reveal(){
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)){
+    items.forEach((i) => i.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting){
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: "0px 0px -40px 0px"});
+  items.forEach((i) => io.observe(i));
+})();
+</script>
+</body>
+</html>
